@@ -1,9 +1,14 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 
 class AddHealthRecordsController extends GetxController {
-  //TODO: Implement AddHealthRecordsController
 
-  final count = 0.obs;
+  TextEditingController stepsWalkedController = TextEditingController();
+  TextEditingController caloriesBurnedController = TextEditingController();
+  TextEditingController waterIntakeController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
   @override
   void onInit() {
     super.onInit();
@@ -19,5 +24,9 @@ class AddHealthRecordsController extends GetxController {
     super.onClose();
   }
 
-  void increment() => count.value++;
+  void submitHealthRecord() {
+    if(formKey.currentState!.validate()){
+      
+    };
+  }
 }

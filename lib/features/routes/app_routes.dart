@@ -6,6 +6,7 @@ abstract class Routes {
   static const DASHBOARD = _Paths.DASHBOARD;
   static const HEALTH_RECORDS = _Paths.HEALTH_RECORDS;
   static const ADD_HEALTH_RECORDS = _Paths.ADD_HEALTH_RECORDS;
+  static const BOTTOM_NAVBAR = _Paths.BOTTOM_NAVBAR;
 }
 
 abstract class _Paths {
@@ -13,4 +14,5 @@ abstract class _Paths {
   static const DASHBOARD = '/dashboard';
   static const HEALTH_RECORDS = '/health-records';
   static const ADD_HEALTH_RECORDS = '/add-health-records';
+  static const BOTTOM_NAVBAR = '/bottom-navbar';
 }

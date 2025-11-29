@@ -7,6 +7,7 @@ class AddHealthRecordsBinding extends Bindings {
   void dependencies() {
     Get.lazyPut<AddHealthRecordsController>(
       () => AddHealthRecordsController(),
+      // fenix: true,
     );
   }
 }
