@@ -24,7 +24,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.HEALTH_RECORDS,
-      page: () => const HealthRecordsView(),
+      page: () => HealthRecordsView(),
       binding: HealthRecordsBinding(),
     ),
     GetPage(
