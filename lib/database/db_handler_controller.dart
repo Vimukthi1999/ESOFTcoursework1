@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:health_mate/features/database/health_record_model.dart';
+import 'package:health_mate/database/health_record_model.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -25,7 +25,6 @@ class DbHandlerController extends GetxController {
     return openDatabase(
       join(path, 'healthDB.db'),
       onCreate: (database, version) async {
-        print('00000000000000000000');
         await database.execute(
           "CREATE	TABLE	health_records(id	INTEGER	PRIMARY	KEY	AUTOINCREMENT, date	TEXT	NOT NULL,steps	INTEGER	NOT	NULL, calories	INTEGER	NOT	NULL,	water	INTEGER	NOT	NULL)",
         );
@@ -43,13 +42,25 @@ class DbHandlerController extends GetxController {
     return result;
   }
 
-  Future<List<HealthRecord>> retrieveUsers() async {
+  Future<List<HealthRecord>> readHealthRecords() async {
     final Database db = await initializeDB();
-    final List<Map<String, Object?>> queryResult = await db.query('health_records');
+    final List<Map<String, Object?>> queryResult = await db.query(
+      'health_records',
+    );
     return queryResult.map((e) => HealthRecord.fromMap(e)).toList();
   }
 
-  Future<void> deleteUser(int id) async {
+  Future<void> updateHealthRecord(HealthRecord record) async {
+    final db = await initializeDB();
+    await db.update(
+      'health_records',
+      record.toMap(),
+      where: "id	=	?",
+      whereArgs: [record.id],
+    );
+  }
+
+  Future<void> deleteHealthRecord(int id) async {
     final db = await initializeDB();
     await db.delete('health_records', where: "id	=	?", whereArgs: [id]);
   }

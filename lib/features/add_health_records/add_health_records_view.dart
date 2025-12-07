@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'add_health_records_controller.dart';
+import '../../utils/text_card.dart';
 
 class AddHealthRecordsView extends GetView<AddHealthRecordsController> {
   AddHealthRecordsView({super.key});
@@ -10,10 +11,7 @@ class AddHealthRecordsView extends GetView<AddHealthRecordsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add New Health Record'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Add Health Record'), centerTitle: true),
       body: SingleChildScrollView(
         child: Center(
           child: Padding(
@@ -22,31 +20,8 @@ class AddHealthRecordsView extends GetView<AddHealthRecordsController> {
               key: controller.formKey,
               child: Column(
                 children: [
-                  // Card(
-                  //   elevation: 1,
-                  //   child: Padding(
-                  //     padding: const EdgeInsets.all(10.0),
-                  //     child: Column(
-                  //       crossAxisAlignment: CrossAxisAlignment.start,
-                  //       children: [
-                  //         Text('date'),
-                  //         TextField(
-                  //           controller: controller.dateController,
-                  //           //editing controller of this TextField
-                  //           decoration: InputDecoration(
-                  //             icon: Icon(
-                  //               Icons.calendar_today,
-                  //             ), //icon of text field
-                  //             labelText: "Enter Date", //label text of field
-                  //           ),
-                  //           readOnly: true,
-
-                  //           //set it true, so that user will not able to edit text
-                  //         ),
-                  //       ],
-                  //     ),
-                  //   ),
-                  // ),
+                  
+                  // date
                   textCard(
                     'Enter date,',
                     'Enter record date here',
@@ -67,35 +42,46 @@ class AddHealthRecordsView extends GetView<AddHealthRecordsController> {
                       }
                     },
                     true,
+                    Theme.of(context).colorScheme.primary,
+                    Icons.calendar_today,
                   ),
                   SizedBox(height: 10),
 
+                  // steps
                   textCard(
                     'Enter your step count,',
                     'Enter your total step count for today',
                     controller.stepsWalkedController,
                     null,
                     false,
+                    Colors.black,
+                    Icons.directions_run_rounded,
                   ),
                   SizedBox(height: 10),
 
+                  // calories
                   textCard(
                     'Enter calories burned,',
                     'Enter your burned calorie count here',
                     controller.caloriesBurnedController,
                     null,
                     false,
+                    Colors.red,
+                    Icons.fitness_center_rounded,
                   ),
                   SizedBox(height: 10),
 
+                  // water
                   textCard(
-                    'Enter water intake,',
+                    'Enter water intake (ml),',
                     'Enter your water intake amount here',
                     controller.waterIntakeController,
                     null,
                     false,
+                    Colors.blue,
+                    Icons.water_drop_rounded,
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 25),
 
                   ElevatedButton(
                     onPressed: () => controller.submitHealthRecord(),
@@ -113,44 +99,6 @@ class AddHealthRecordsView extends GetView<AddHealthRecordsController> {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget textCard(
-    String lbltext,
-    String hinttext,
-    TextEditingController controller,
-    Function()? onTap,
-    bool isReadonly,
-  ) {
-    return Card(
-      elevation: 1,
-      child: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(lbltext),
-            TextFormField(
-              controller: controller,
-              readOnly: isReadonly,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                hintText: hinttext,
-                hintStyle: TextStyle(
-                  fontStyle: FontStyle.italic,
-                  color: Colors.grey,
-                  fontWeight: FontWeight.normal,
-                ),
-              ),
-              validator: (value) =>
-                  value!.isEmpty ? 'This field cannot be empty' : null,
-              // style: Theme.of(context).textTheme.labelLarge,
-              onTap: onTap,
-            ),
-          ],
         ),
       ),
     );

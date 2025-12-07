@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:health_mate/features/routes/app_pages.dart';
+import 'package:health_mate/routes/app_pages.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

@@ -1,13 +1,13 @@
 import 'package:get/get.dart';
 
-import '../bottom_navbar/bottom_navbar_binding.dart';
-import '../bottom_navbar/bottom_navbar_view.dart';
-import '../add_health_records/add_health_records_binding.dart';
-import '../add_health_records/add_health_records_view.dart';
-import '../dashboard/dashboard_binding.dart';
-import '../dashboard/dashboard_view.dart';
-import '../health_records/health_records_binding.dart';
-import '../health_records/health_records_view.dart';
+import '../features/bottom_navbar/bottom_navbar_binding.dart';
+import '../features/bottom_navbar/bottom_navbar_view.dart';
+import '../features/add_health_records/add_health_records_binding.dart';
+import '../features/add_health_records/add_health_records_view.dart';
+import '../features/dashboard/dashboard_binding.dart';
+import '../features/dashboard/dashboard_view.dart';
+import '../features/health_records/health_records_binding.dart';
+import '../features/health_records/health_records_view.dart';
 
 part 'app_routes.dart';
 
