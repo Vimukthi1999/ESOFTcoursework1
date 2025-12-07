@@ -7,7 +7,6 @@ class DbHandlerController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // initializeDB();
   }
 
   @override
@@ -63,5 +62,16 @@ class DbHandlerController extends GetxController {
   Future<void> deleteHealthRecord(int id) async {
     final db = await initializeDB();
     await db.delete('health_records', where: "id	=	?", whereArgs: [id]);
+  }
+
+  Future<List<HealthRecord>> getRecordsByDate(String date) async {
+    final db = await initializeDB();
+    final result = await db.query(
+      'health_records',
+      where: 'date = ?',
+      whereArgs: [date],
+    );
+
+    return result.map((e) => HealthRecord.fromMap(e)).toList();
   }
 }

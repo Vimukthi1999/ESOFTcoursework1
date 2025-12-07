@@ -1,12 +1,20 @@
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import '../../database/db_handler_controller.dart';
 
 class DashboardController extends GetxController {
-  //TODO: Implement DashboardController
+  var todayDate = ''.obs;
+  var todaySteps = 0.obs;
+  var todayCalories = 0.obs;
+  var todayWaterIntake = 0.obs;
+  late DbHandlerController dbController;
 
-  final count = 0.obs;
   @override
   void onInit() {
     super.onInit();
+    dbController = Get.find<DbHandlerController>();
+    todayDate.value = getTodayDate();
+    setValues();
   }
 
   @override
@@ -19,5 +27,22 @@ class DashboardController extends GetxController {
     super.onClose();
   }
 
-  void increment() => count.value++;
+  String getTodayDate() {
+    DateTime now = DateTime.now();
+
+    String formattedDate = DateFormat('yyyy-MM-dd').format(now);
+    return formattedDate;
+  }
+
+  Future<void> setValues() async {
+    String date = await getTodayDate();
+    var record = await dbController.getRecordsByDate(date);
+
+    if (record.isNotEmpty) {
+      todaySteps.value = record[0].steps;
+      todayCalories.value = record[0].calories;
+      todayWaterIntake.value = record[0].water;
+    }
+    // refreshList.value++;
+  }
 }

@@ -1,8 +1,5 @@
-import 'dart:developer';
-
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:health_mate/database/health_record_model.dart';
 
 import '../bottom_navbar/bottom_navbar_controller.dart';
@@ -61,7 +58,7 @@ class AddHealthRecordsController extends GetxController {
             );
 
             // Future.delayed(const Duration(seconds: 3), () {
-            //   bottomNavbarController.changePageIndex(2);
+              bottomNavbarController.changePageIndex(0);
             // });
           });
     }

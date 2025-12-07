@@ -14,6 +14,7 @@ class HealthRecordsController extends GetxController {
   // var recordList = Rx<Future<List<HealthRecord>>>(Future.value([]));
   // late Rx<Future<List<HealthRecord>>> recordList;
   var refreshList = 0.obs;
+  var searchQuery = ''.obs;
 
   @override
   void onInit() {
@@ -29,6 +30,10 @@ class HealthRecordsController extends GetxController {
   @override
   void onClose() {
     super.onClose();
+    dateController.dispose();
+    stepsWalkedController.dispose();
+    caloriesBurnedController.dispose();
+    waterIntakeController.dispose();
   }
 
   Future<void> updateHealthRecord(int id) async {

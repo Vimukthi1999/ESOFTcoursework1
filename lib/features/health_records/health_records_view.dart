@@ -32,7 +32,8 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                 ),
               ),
               onChanged: (value) {
-                // controller.searchQuery.value = value.toLowerCase();
+                controller.searchQuery.value = value.toLowerCase();
+                controller.refreshList.value++;
               },
             ),
           ),
@@ -48,21 +49,39 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                             AsyncSnapshot<List<HealthRecord>> snapshot,
                           ) {
                             if (snapshot.hasData) {
+
+                              final filteredList = snapshot.data!
+                        .where((record) =>
+                            record.date
+                                .toLowerCase()
+                                .contains(controller.searchQuery.value) ||
+                            record.steps
+                                .toString()
+                                .contains(controller.searchQuery.value) ||
+                            record.calories
+                                .toString()
+                                .contains(controller.searchQuery.value) ||
+                            record.water
+                                .toString()
+                                .contains(controller.searchQuery.value))
+                        .toList();
+
                               return ListView.builder(
-                                itemCount: snapshot.data?.length,
+                                itemCount: filteredList.length,
                                 itemBuilder: (BuildContext context, int index) {
+                                  final record = filteredList[index];
                                   return GestureDetector(
                                     onTap: () {
                                       controller.dateController.text =
-                                          snapshot.data![index].date;
+                                          record.date;
                                       controller.stepsWalkedController.text =
-                                          snapshot.data![index].steps
+                                          record.steps
                                               .toString();
                                       controller.caloriesBurnedController.text =
-                                          snapshot.data![index].calories
+                                          record.calories
                                               .toString();
                                       controller.waterIntakeController.text =
-                                          snapshot.data![index].water
+                                          record.water
                                               .toString();
                                       showDialog(
                                         context: context,
@@ -145,7 +164,7 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              snapshot.data![index].date,
+                                              record.date,
                                               style: TextStyle(
                                                 fontWeight: FontWeight.bold,
                                               ),
@@ -167,7 +186,7 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                           ),
                                                           SizedBox(width: 5),
                                                           Text(
-                                                            "${snapshot.data![index].steps.toString()} Steps walked",
+                                                            "${record.steps.toString()} Steps walked",
                                                           ),
                                                         ],
                                                       ),
@@ -181,7 +200,7 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                           ),
                                                           SizedBox(width: 5),
                                                           Text(
-                                                            "${snapshot.data![index].calories.toString()} Calories burned",
+                                                            "${record.calories.toString()} Calories burned",
                                                           ),
                                                         ],
                                                       ),
@@ -195,7 +214,7 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                           ),
                                                           SizedBox(width: 5),
                                                           Text(
-                                                            "${snapshot.data![index].water.toString()} ml Water intake",
+                                                            "${record.water.toString()} ml Water intake",
                                                           ),
                                                         ],
                                                       ),
@@ -211,25 +230,21 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                       onPressed: () async {
                                                         controller
                                                             .dateController
-                                                            .text = snapshot
-                                                            .data![index]
+                                                            .text = record
                                                             .date;
                                                         controller
                                                             .stepsWalkedController
-                                                            .text = snapshot
-                                                            .data![index]
+                                                            .text = record
                                                             .steps
                                                             .toString();
                                                         controller
                                                             .caloriesBurnedController
-                                                            .text = snapshot
-                                                            .data![index]
+                                                            .text = record
                                                             .calories
                                                             .toString();
                                                         controller
                                                             .waterIntakeController
-                                                            .text = snapshot
-                                                            .data![index]
+                                                            .text = record
                                                             .water
                                                             .toString();
                                                         showDialog(
@@ -419,8 +434,7 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                                       context,
                                                                     ).pop();
                                                                     controller.deleteRecord(
-                                                                      snapshot
-                                                                          .data![index]
+                                                                      record
                                                                           .id!,
                                                                     );
                                                                   },

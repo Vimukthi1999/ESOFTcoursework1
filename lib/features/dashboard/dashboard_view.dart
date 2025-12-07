@@ -5,7 +5,9 @@ import 'package:get/get.dart';
 import 'dashboard_controller.dart';
 
 class DashboardView extends GetView<DashboardController> {
-  const DashboardView({super.key});
+  final controller = Get.put(DashboardController());
+
+  DashboardView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,50 +16,52 @@ class DashboardView extends GetView<DashboardController> {
         centerTitle: true,
       ),
 
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Row(
-            //   children: [
-            //     Image.asset('assets/calender.png', height: 100, width: 100),
-            //     const Text(
-            //       'Welcome to HeathMate',
-            //       style: TextStyle(fontSize: 18),
-            //     ),
-            //   ],
-            // ),
-        
-            SizedBox(height: 20),
-        
-            buildCard('assets/calender.png'),
-            buildCard('assets/calender.png'),
-        
-            
-            
-          ],
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Obx(
+            ()=> Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Today Summary', style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic)),
+                    
+                SizedBox(height: 20),
+                    
+                buildCard('assets/calender.png','Today,', controller.todayDate.value, Colors.grey),
+                buildCard('assets/steps.png' ,'Steps Walked' , controller.todaySteps.value.toString(), Colors.green),
+                buildCard('assets/calories.png' ,'Calories Burned', controller.todayCalories.value.toString(), Colors.red),
+                buildCard('assets/water.png', 'Water Intake (ml)', controller.todayWaterIntake.value.toString(), Colors.blue),
+                    
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 
-  Widget buildCard(String iconName) {
+  Widget buildCard(String iconName, String title, String value, Color color) {
     return Card(
-            elevation: 1,
-            // shadowColor: color,
-            // surfaceTintColor: Colors.amber,
-            child: Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: Row(
-                // crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Image.asset(iconName, height: 100, width: 100),
-                  Text('lbltext', style: TextStyle(fontSize: 14)),
-                 
-                ],
-              ),
+      elevation: 1,
+      // shadowColor: color,
+      surfaceTintColor: color,
+      child: Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: Row(
+          // crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.asset(iconName, height: 100, width: 100),
+            SizedBox(width: 20),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                Text(value, style: TextStyle(fontSize: 24)),
+              ],
             ),
-          );
+          ],
+        ),
+      ),
+    );
   }
 }
