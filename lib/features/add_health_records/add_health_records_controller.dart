@@ -56,12 +56,12 @@ class AddHealthRecordsController extends GetxController {
               duration: const Duration(seconds: 3),
               snackPosition: SnackPosition.BOTTOM,
             );
-
-            // Future.delayed(const Duration(seconds: 3), () {
-              bottomNavbarController.changePageIndex(0);
-            // });
+            stepsWalkedController.clear();
+            caloriesBurnedController.clear();
+            waterIntakeController.clear();
+            dateController.clear();
+            bottomNavbarController.changePageIndex(0);
           });
     }
-    ;
   }
 }

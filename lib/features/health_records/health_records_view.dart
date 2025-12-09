@@ -16,7 +16,7 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('View Health Records'),
+        title: const Text('View Health Records', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: Column(
@@ -49,22 +49,23 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                             AsyncSnapshot<List<HealthRecord>> snapshot,
                           ) {
                             if (snapshot.hasData) {
-
                               final filteredList = snapshot.data!
-                        .where((record) =>
-                            record.date
-                                .toLowerCase()
-                                .contains(controller.searchQuery.value) ||
-                            record.steps
-                                .toString()
-                                .contains(controller.searchQuery.value) ||
-                            record.calories
-                                .toString()
-                                .contains(controller.searchQuery.value) ||
-                            record.water
-                                .toString()
-                                .contains(controller.searchQuery.value))
-                        .toList();
+                                  .where(
+                                    (record) =>
+                                        record.date.toLowerCase().contains(
+                                          controller.searchQuery.value,
+                                        ) ||
+                                        record.steps.toString().contains(
+                                          controller.searchQuery.value,
+                                        ) ||
+                                        record.calories.toString().contains(
+                                          controller.searchQuery.value,
+                                        ) ||
+                                        record.water.toString().contains(
+                                          controller.searchQuery.value,
+                                        ),
+                                  )
+                                  .toList();
 
                               return ListView.builder(
                                 itemCount: filteredList.length,
@@ -75,14 +76,11 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                       controller.dateController.text =
                                           record.date;
                                       controller.stepsWalkedController.text =
-                                          record.steps
-                                              .toString();
+                                          record.steps.toString();
                                       controller.caloriesBurnedController.text =
-                                          record.calories
-                                              .toString();
+                                          record.calories.toString();
                                       controller.waterIntakeController.text =
-                                          record.water
-                                              .toString();
+                                          record.water.toString();
                                       showDialog(
                                         context: context,
                                         builder: (context) {
@@ -229,13 +227,12 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                     IconButton(
                                                       onPressed: () async {
                                                         controller
-                                                            .dateController
-                                                            .text = record
-                                                            .date;
+                                                                .dateController
+                                                                .text =
+                                                            record.date;
                                                         controller
                                                             .stepsWalkedController
-                                                            .text = record
-                                                            .steps
+                                                            .text = record.steps
                                                             .toString();
                                                         controller
                                                             .caloriesBurnedController
@@ -244,8 +241,7 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                             .toString();
                                                         controller
                                                             .waterIntakeController
-                                                            .text = record
-                                                            .water
+                                                            .text = record.water
                                                             .toString();
                                                         showDialog(
                                                           context: context,
@@ -394,54 +390,31 @@ class HealthRecordsView extends GetView<HealthRecordsController> {
                                                     IconButton(
                                                       onPressed: () async {
                                                         showDialog(
-                                                          barrierDismissible:
-                                                              false,
+                                                          barrierDismissible:false,
                                                           context: context,
                                                           builder: (BuildContext context) {
                                                             return AlertDialog(
                                                               content: Column(
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .start,
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .min,
+                                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                                mainAxisSize:MainAxisSize.min,
                                                                 children: [
                                                                   Text(
                                                                     'Are you sure you want to delete this health record?',
-                                                                    style: TextStyle(
-                                                                      fontSize:
-                                                                          18,
-                                                                    ),
+                                                                    style: TextStyle(fontSize: 18,),
                                                                   ),
                                                                 ],
                                                               ),
                                                               actions: [
                                                                 TextButton(
-                                                                  onPressed: () {
-                                                                    Navigator.of(
-                                                                      context,
-                                                                    ).pop();
-                                                                  },
-                                                                  child:
-                                                                      const Text(
-                                                                        "NO",
-                                                                      ),
+                                                                  onPressed: () { Navigator.of(context).pop();},
+                                                                  child: const Text("NO",),
                                                                 ),
                                                                 TextButton(
                                                                   onPressed: () async {
-                                                                    Navigator.of(
-                                                                      context,
-                                                                    ).pop();
-                                                                    controller.deleteRecord(
-                                                                      record
-                                                                          .id!,
-                                                                    );
+                                                                    Navigator.of(context).pop();
+                                                                    controller.deleteRecord(record.id!);
                                                                   },
-                                                                  child:
-                                                                      const Text(
-                                                                        "YES",
-                                                                      ),
+                                                                  child: const Text("YES",),
                                                                 ),
                                                               ],
                                                             );

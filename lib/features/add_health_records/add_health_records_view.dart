@@ -11,7 +11,7 @@ class AddHealthRecordsView extends GetView<AddHealthRecordsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Health Record'), centerTitle: true),
+      appBar: AppBar(title: const Text('Add Health Record', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), centerTitle: true),
       body: SingleChildScrollView(
         child: Center(
           child: Padding(
